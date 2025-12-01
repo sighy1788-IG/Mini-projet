@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSSM - Filières et Inscription</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de couleurs */
+        :root {
+            --vert-principal: #255b29;
+            --vert-clair: #066309;
+            --vert-fonce: #1b5e20;
+            --orange-principal: #ff9800;
+            --orange-clair: #ffb74d;
+            --orange-fonce: #f57c00;
+            --blanc: #ffffff;
+            --gris-clair: #f5f5f5;
+            --gris: #e0e0e0;
+            --texte: #333333;
+        }
+
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--gris-clair);
+            color: var(--texte);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* En-tête */
+        header {
+            background: linear-gradient(135deg, var(--vert-principal), var(--vert-fonce));
+            color: var(--blanc);
+            padding: 40px 0;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--orange-principal);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: var(--blanc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo i {
+            color: var(--vert-principal);
+            font-size: 2.5rem;
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .logo-subtext {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-top: 5px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--blanc);
+            padding: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: var(--vert-principal);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--vert-principal);
+            color: var(--blanc);
+        }
+
+        /* Sections */
+        section {
+            background-color: var(--blanc);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--orange-principal);
+        }
+
+        h2 {
+            color: var(--vert-principal);
+            border-bottom: 2px solid var(--orange-principal);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        h2 i {
+            margin-right: 10px;
+            color: var(--orange-principal);
+        }
+
+        h3 {
+            color: var(--vert-fonce);
+            margin: 20px 0 10px;
+        }
+
+        /* Liste des filières */
+        .filieres-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .filiere {
+            padding: 20px;
+            border-radius: 8px;
+            background-color: var(--gris-clair);
+            border-left: 4px solid var(--vert-principal);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filiere:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .filiere h3 {
+            color: var(--vert-principal);
+            display: flex;
+            align-items: center;
+        }
+
+        .filiere h3 i {
+            margin-right: 8px;
+            color: var(--orange-principal);
+        }
+
+        .filiere p {
+            margin-bottom: 10px;
+            flex-grow: 1;
+        }
+
+        .conditions {
+            background-color: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid var(--vert-clair);
+        }
+
+        .conditions strong {
+            color: var(--vert-fonce);
+        }
+
+        /* Étapes d'inscription */
+        .etapes {
+            counter-reset: etape-counter;
+        }
+
+        .etape {
+            margin-bottom: 25px;
+            padding: 20px 20px 20px 80px;
+            position: relative;
+            background-color: var(--gris-clair);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .etape:hover {
+            background-color: #fff8e1;
+        }
+
+        .etape:before {
+            counter-increment: etape-counter;
+            content: counter(etape-counter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--orange-principal);
+            color: var(--blanc);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .site-lien {
+            display: inline-block;
+            background-color: var(--vert-principal);
+            color: var(--blanc);
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .site-lien:hover {
+            background-color: var(--orange-principal);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .site-lien i {
+            margin-right: 8px;
+        }
+
+        /* Conseils */
+        .conseils {
+            background-color: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid var(--orange-principal);
+        }
+
+        .conseils ul {
+            list-style-type: none;
+        }
+
+        .conseils li {
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .conseils li:before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+            color: var(--orange-principal);
+        }
+
+        /* Nouvelle section pour les liens */
+        .liens-utiles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .lien-utile {
+            background-color: var(--gris-clair);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .lien-utile:hover {
+            border-color: var(--orange-principal);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .lien-utile i {
+            font-size: 2.5rem;
+            color: var(--vert-principal);
+            margin-bottom: 15px;
+        }
+
+        .lien-utile h4 {
+            color: var(--vert-fonce);
+            margin-bottom: 10px;
+        }
+
+        /* Bouton retour en haut */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--orange-principal);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--orange-fonce);
+            transform: translateY(-3px);
+        }
+
+        /* Pied de page */
+        footer {
+            background: linear-gradient(135deg, var(--vert-principal), var(--vert-fonce));
+            color: var(--blanc);
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--orange-principal);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin: 10px 20px;
+        }
+
+        .footer-section h3 {
+            color: var(--orange-principal);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--blanc);
+            margin-bottom: 8px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--orange-clair);
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--orange-principal);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .logo-text {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 20px;
+            }
+            
+            .etape {
+                padding-left: 70px;
+            }
+            
+            .etape:before {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .footer-section {
+                min-width: 100%;
+                margin: 10px 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 5px 0;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <div class="logo-text">FSSM</div>
+                    <div class="logo-subtext">Faculté des Sciences Semlalia Marrakech</div>
+                </div>
+            </div>
+            <h1>Filières et Procédure d'Inscription</h1>
+            <small>Découvrez nos 4 formations scientifiques et rejoignez notre communauté universitaire d'excellence</small>
+        </div>
+    </header>
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#filieres"><i class="fas fa-list"></i> Filières</a></li>
+                <li><a href="#inscription"><i class="fas fa-file-signature"></i> Inscription</a></li>
+                <li><a href="#liens-utiles"><i class="fas fa-link"></i> Liens Utiles</a></li>
+                <li><a href="#conseils"><i class="fas fa-lightbulb"></i> Conseils</a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <section id="filieres">
+            <h2><i class="fas fa-book-open"></i> Nos 4 Filières de Licence</h2>
+            
+            <div class="filieres-container">
+                <div class="filiere">
+                    <h3><i class="fas fa-laptop-code"></i> Informatique</h3>
+                    <p>Formation complète en programmation, algorithmique, bases de données, réseaux et développement logiciel. Préparation aux métiers du numérique et de l'industrie technologique.</p>
+                    <div class="conditions">
+                        <strong>Conditions d'accès :</strong> Baccalauréat scientifique, avec un intérêt pour la programmation et la résolution de problèmes algorithmiques.
+                    </div>
+                </div>
+                
+                <div class="filiere">
+                    <h3><i class="fas fa-square-root-alt"></i> Mathématiques</h3>
+                    <p>Formation fondamentale en mathématiques pures et appliquées, algèbre, analyse, probabilités et statistiques. Débouchés dans l'enseignement, la recherche et la finance.</p>
+                    <div class="conditions">
+                        <strong>Conditions d'accès :</strong> Baccalauréat scientifique avec de solides bases en mathématiques et un esprit logique développé.
+                    </div>
+                </div>
+                
+                <div class="filiere">
+                    <h3><i class="fas fa-atom"></i> Physique & Chimie</h3>
+                    <p>Formation interdisciplinaire couvrant les principes fondamentaux de la physique et de la chimie, avec applications en sciences des matériaux et technologies avancées.</p>
+                    <div class="conditions">
+                        <strong>Conditions d'accès :</strong> Baccalauréat scientifique, avec un intérêt pour les sciences expérimentales et les travaux pratiques.
+                    </div>
+                </div>
+                
+                <div class="filiere">
+                    <h3><i class="fas fa-dna"></i> Biologie</h3>
+                    <p>Étude du vivant à toutes les échelles, de la molécule à l'écosystème. Préparation aux carrières en santé, environnement, biotechnologies et recherche fondamentale.</p>
+                    <div class="conditions">
+                        <strong>Conditions d'accès :</strong> Baccalauréat scientifique, avec un intérêt marqué pour les sciences de la vie et les organismes vivants.
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="inscription">
+            <h2><i class="fas fa-file-alt"></i> Procédure d'Inscription</h2>
+            <div class="etapes">
+                <div class="etape">
+                    <h3>Inscription sur le site</h3>
+                    <p>Rendez-vous sur le portail d'inscription en ligne de l'université pour créer votre compte et remplir le formulaire de pré-inscription.</p>
+                    <a href="https://preins-fssm.uca.ma/" class="site-lien"><i class="fas fa-external-link-alt"></i> Accéder au site d'inscription</a>
+                </div>
+                
+                <div class="etape">
+                    <h3>Recevoir la convocation</h3>
+                    <p>Après vérification de votre dossier, vous recevrez une convocation par email pour finaliser votre inscription.</p>
+                </div>
+                
+                <div class="etape">
+                    <h3>Dépôt du dossier physique</h3>
+                    <p>Présentez-vous à la faculté avec les documents suivants :</p>
+                    <ul>
+                        <li>Copie certifiée du Baccalauréat</li>
+                        <li>Convocation d'inscription</li>
+                        <li>Photocopie de la carte nationale d'identité</li>
+                        <li>4 photos d'identité récentes</li>
+                    </ul>
+                </div>
+                
+                <div class="etape">
+                    <h3>Obtention de la carte étudiante</h3>
+                    <p>Une fois votre dossier validé, vous recevrez votre carte d'étudiant qui vous donnera accès à tous les services de l'université.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nouvelle section pour les liens utiles -->
+        <section id="liens-utiles">
+            <h2><i class="fas fa-link"></i> Liens Utiles</h2>
+            <div class="liens-utiles-container">
+                <div class="lien-utile">
+                    <i class="fas fa-globe"></i>
+                    <h4>Site Officiel FSSM</h4>
+                    <p>Accédez au site principal de la faculté</p><br>
+                    <a href="https://www.uca.ma/fssm/fr" class="site-lien" target="_blank">Visiter</a>
+                </div>
+                
+                <div class="lien-utile">
+                    <i class="fas fa-laptop"></i>
+                    <h4> Plateforme  de FSSM </h4>
+                    <p>Ressources et cours en ligne</p><br><br>
+                    <a href="https://ecampus-fssm.uca.ma/admin/tool/dataprivacy/summary.php" class="site-lien" target="_blank">Accéder</a>
+                </div>
+                
+                <div class="lien-utile">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h4> Convocation & Emploi du Temps</h4>
+                    <p>Consultez les horaires des cours</p>
+                    <a href="https://emploi-fssm.uca.ma/convocation/" class="site-lien" target="_blank">Voir EDT</a>
+                </div>
+                 <div class="lien-utile">
+                    <i class="fas fa-file-alt"></i>
+                    <h4> lien pour les résultats des examents </h4>
+                    <p> Résultats des notes </p><br>
+                    <a href="https://resfssm.uca.ma/" class="site-lien" target="_blank">Voir EDT</a>
+                </div>
+                
+            </div>
+        </section>
+        
+        <section id="conseils">
+            <h2><i class="fas fa-lightbulb"></i> Conseils aux nouveaux étudiants</h2>
+            
+            <div class="conseils">
+                <ul>
+                    <li>Préparez tous vos documents à l'avance pour éviter les délais de dernière minute.</li>
+                    <li>Assurez-vous de bien comprendre les spécificités de chaque filière avant de faire votre choix.</li>
+                    <li>Participez aux journées portes ouvertes pour rencontrer les enseignants et les étudiants actuels.</li>
+                    <li>N'hésitez pas à contacter le service des inscriptions en cas de doute sur la procédure.</li>
+                    <li>Familiarisez-vous avec le campus et ses services avant le début des cours.</li>
+                    <li>Rejoignez les groupes d'étudiants sur les réseaux sociaux pour échanger avec vos futurs camarades.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Coordonnées</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Faculté des Sciences Semlalia Marrakech</p>
+                    <p>Bd Prince Moulay Abdellah, BP 2390</p>
+                    <p>40000 Marrakech, Maroc</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-envelope"></i> s.ighy1788@uca.ac.ma</p>
+                    <p><i class="fas fa-envelope"></i> a.ethim9835@uca.ac.ma</p>
+                    <p><i class="fas fa-envelope"></i> h.rafiq0738@uca.ac.ma</p>
+                    <p><i class="fas fa-envelope"></i> c.obbiba7508@uca.ac.ma</p>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 FSSM - Faculté des Sciences Semlalia Marrakech. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
